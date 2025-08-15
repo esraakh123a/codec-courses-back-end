@@ -1,0 +1,10 @@
+const express = require("express");
+const router = express.Router();
+const { createDiscount, getAllDiscounts, getDiscountById, updateDiscount, deleteDiscount } = require("../controllers/coupon");
+const auth = require("../middleware/auth");
+router.post("/create-coupon", auth, createDiscount);
+router.get("/get-all-coupons", getAllDiscounts);
+router.get("/get-coupon/:id", getDiscountById);
+router.put("/update-coupon/:id", auth, updateDiscount);
+router.delete("/delete-coupon/:id", auth, deleteDiscount);
+module.exports = router;
